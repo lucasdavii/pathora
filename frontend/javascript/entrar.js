@@ -1,13 +1,15 @@
 import { auth } from "./firebase.js";
 
 import {
-    signInWithEmailAndPassword
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const formulario = document.querySelector(".formulario-entrar");
 const email = document.querySelector("#email");
 const senha = document.querySelector("#senha");
 const btnMostrarSenha = document.querySelector(".toggle-senha");
+const linkEsqueciSenha = document.querySelector(".esqueci-senha");
 
 // Esse evento roda quando o usuário clica no botão "Entrar".
 formulario.addEventListener("submit", async function(evento) {
@@ -51,6 +53,25 @@ formulario.addEventListener("submit", async function(evento) {
         } else {
             alert("Erro ao entrar: " + erro.message);
         }
+    }
+});
+
+linkEsqueciSenha.addEventListener("click", async function(evento) {
+    evento.preventDefault();
+    const valorEmail = email.value.trim();
+
+    if (!valorEmail) {
+        alert("Digite seu e-mail para receber o link de recuperação.");
+        email.focus();
+        return;
+    }
+
+    try {
+        await sendPasswordResetEmail(auth, valorEmail);
+        alert("Enviamos um link de recuperação para o e-mail informado.");
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível enviar o link. Confira o e-mail e tente novamente.");
     }
 });
 

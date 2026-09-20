@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pathora</title>
+    <title>ARC</title>
+    <link rel="icon" type="image/png" href="../imgs/arc-symbol-v2.png">
     <link rel="stylesheet" href="../css/lp.css">
 </head>
 <body>
     <!-- Header principal da landing page: logo, navegação e botões de acesso. -->
     <header>
         <div class="logo">
-            <img src="/imgs/logo.png" alt="logo Pathora">
-            <span>Pathora</span>
+            <img src="../imgs/arc-logo-horizontal-v2.png" alt="logo ARC">
+            <span>ARC</span>
         </div>
 
         <nav class="nav-links">
@@ -21,36 +22,39 @@
             <a href="#impacto">Impacto</a>
         </nav>
 
+
+
         <div class="nav-buttons">
             <button class="btn-entrar" onclick="window.location.href='entrar.html'">Entrar</button>
             <button class="btn-cadastrar" onclick="window.location.href='cadastro.html'">Cadastrar-se</button>
         </div>
     </header>
 
-    <!-- Hero: primeira dobra do site. Mostra a proposta do Pathora e um painel vivo de monitoramento. -->
+    <!-- Hero: primeira dobra do site. Mostra a proposta do ARC e um painel vivo de monitoramento. -->
     <section class="inicio">
         <div class="p-esquerda">
-            <span class="tag-principal">Vigilância em Tempo Real</span>
-            <h1>Prevendo epidemias antes que elas aconteçam.</h1>
-            <p>Dados climáticos transformados em decisões inteligentes de saúde pública. Monitore áreas de risco e aja antes que surtos se alastrem.</p>
+            <span class="tag-principal">ARC · Análise de Risco Climático</span>
+            <h1>Sinais ambientais transformados em ação preventiva.</h1>
+            <p>O ARC acompanha temperatura, umidade e precipitação em Tianguá, calcula um índice ambiental e explica ações de prevenção contra a dengue.</p>
 
             <div class="inicio-botoes">
-                <button class="btn-começar" onclick="window.location.href='cadastro.html'">Começar agora</button>
+                <button class="btn-começar" onclick="window.location.href='modulo-ia.html'">Acessar plataforma</button>
+                <button class="btn-como btn-apresentacao" onclick="window.location.href='modulo-ia.html?apresentacao=1'">Modo apresentação</button>
                 <button class="btn-como" onclick="document.querySelector('#solucao').scrollIntoView({behavior: 'smooth'})">Ver como funciona</button>
             </div>
 
             <div class="hero-indicadores">
                 <div>
-                    <strong>4</strong>
-                    <span>regiões em teste</span>
+                    <strong>1</strong>
+                    <span>território monitorado</span>
                 </div>
                 <div>
-                    <strong>8</strong>
-                    <span>doenças monitoradas</span>
+                    <strong>1</strong>
+                    <span>arbovirose analisada</span>
                 </div>
                 <div>
-                    <strong>24h</strong>
-                    <span>análise contínua</span>
+                    <strong>3</strong>
+                    <span>níveis explicáveis</span>
                 </div>
             </div>
         </div>
@@ -59,20 +63,16 @@
             <div class="monitor-card hero-monitor">
                 <div class="monitor-topo">
                     <div>
-                        <span class="eyebrow">PATHORA MONITOR</span>
+                        <span class="eyebrow">EXEMPLO DE MONITORAMENTO</span>
                         <h2>Tianguá - CE</h2>
                     </div>
-                    <span class="status-chip medio">MÉDIO</span>
+                    <span class="status-chip alto">ATENÇÃO ALTA</span>
                 </div>
 
-                <div class="radar-area">
-                    <div class="radar-pulse">
-                        <i data-lucide="radar"></i>
-                    </div>
-                    <div class="risco-resumo">
-                        <strong>Risco em crescimento</strong>
-                        <p>Umidade alta e chuva recente aumentaram a atenção para dengue.</p>
-                    </div>
+                <div class="pitch-reading">
+                    <div class="pitch-score"><strong>6<span>/6</span></strong><div><span>ÍNDICE AMBIENTAL</span><h3>Condições favoráveis.<br>Prevenção em primeiro lugar.</h3></div></div>
+                    <div class="pitch-scale" aria-label="Escala: baixo de 0 a 2; médio de 3 a 4; alto de 5 a 6. Exemplo: 6 pontos."><span>Baixo · 0–2</span><span>Médio · 3–4</span><span>Alto · 5–6 ●</span></div>
+                    <p>Cenário ilustrativo · temperatura, umidade e chuva combinadas.</p>
                 </div>
 
                 <div class="metricas-grid">
@@ -88,13 +88,13 @@
                     </div>
                     <div class="mini-metrica alerta">
                         <i data-lucide="cloud-rain"></i>
-                        <span>Chuva recente</span>
+                        <span>Chuva em 24h</span>
                         <strong>12mm</strong>
                     </div>
                     <div class="mini-metrica">
                         <i data-lucide="activity"></i>
-                        <span>Tendência</span>
-                        <strong>Subindo</strong>
+                        <span>Escala</span>
+                        <strong>0–6 pontos</strong>
                     </div>
                 </div>
 
@@ -102,7 +102,7 @@
                     <div class="modulo-icone pequeno">
                         <i data-lucide="bot"></i>
                     </div>
-                    <p><strong>Cypher:</strong> manter vistoria em pontos com água parada nas próximas 48 horas.</p>
+                    <p><strong>Próxima ação</strong><br>Vistoriar recipientes e eliminar água acumulada. O índice orienta prevenção; não prevê casos.</p>
                 </div>
             </div>
         </div>
@@ -112,8 +112,8 @@
     <section id="problema" class="problema">
         <div class="meio">
             <span>• O problema</span>
-            <h1>O risco aparece antes dos casos. O alerta costuma chegar depois.</h1>
-            <p>Dados climáticos, histórico de doenças e território geralmente ficam separados. O resultado é uma resposta lenta quando a região já está pressionada.</p>
+            <h1>Dados ambientais existem. Transformá-los em uma ação clara ainda é o desafio.</h1>
+            <p>Informações de clima e orientações preventivas nem sempre chegam juntas e de forma compreensível para quem precisa agir.</p>
         </div>
 
         <div class="falha-flow">
@@ -142,7 +142,7 @@
         <div class="left">
             <span>• A solução</span>
             <h1>Uma central de risco para transformar clima em decisão.</h1>
-            <p>O Pathora cruza dados ambientais e sinais de risco para gerar alertas claros, ações recomendadas e visualização territorial.</p>
+            <p>A ARC consulta dados climáticos, aplica regras transparentes e mostra por que o nível de atenção mudou.</p>
 
             <div class="topics">
                 <!-- Cards do fluxo da solução: cada etapa tem número, ícone, status e uma frase objetiva. -->
@@ -156,7 +156,7 @@
                             <h2>Coleta dos sinais</h2>
                             <strong>Entrada</strong>
                         </div>
-                        <p>Temperatura, umidade, chuva recente, cidade e histórico entram na análise.</p>
+                        <p>Temperatura, umidade e precipitação de Tianguá entram no índice ambiental.</p>
                     </div>
                 </div>
 
@@ -170,7 +170,7 @@
                             <h2>Classificação do risco</h2>
                             <strong>Risco</strong>
                         </div>
-                        <p>A Cypher interpreta os dados e aponta risco baixo, médio ou alto.</p>
+                        <p>Regras verificáveis calculam níveis baixo, médio ou alto; a Cypher apenas os explica.</p>
                     </div>
                 </div>
 
@@ -194,7 +194,7 @@
             <div class="painel-operacao">
                 <div class="painel-header">
                     <div>
-                        <span class="eyebrow">ALERTA 042</span>
+                        <span class="eyebrow">LEITURA ATUAL</span>
                         <h2>Dengue em atenção</h2>
                     </div>
                     <span class="status-chip alto">ALTO</span>
@@ -211,7 +211,7 @@
                     </div>
                     <div class="linha-dado">
                         <span>Janela crítica</span>
-                        <strong>Próximas 48 horas</strong>
+                        <strong>Índice ambiental</strong>
                     </div>
                 </div>
 
@@ -220,11 +220,13 @@
                     <p>Verificar áreas com água parada, escolas próximas a terrenos baldios e bairros com histórico de foco.</p>
                 </div>
 
-                <div class="mini-mapa">
-                    <span class="ponto ponto-a"></span>
-                    <span class="ponto ponto-b"></span>
-                    <span class="ponto ponto-c"></span>
-                    <span class="rota"></span>
+                <div class="mini-mapa leitura-visual" aria-label="Índice ambiental composto por sinais observados">
+                    <div class="indice-resumo"><span>ÍNDICE AMBIENTAL</span><strong>6,0</strong><small>atenção alta</small></div>
+                    <div class="sinais-leitura">
+                        <div><span>Temperatura</span><i><b style="width: 86%"></b></i><strong>29 °C</strong></div>
+                        <div><span>Umidade</span><i><b style="width: 92%"></b></i><strong>87%</strong></div>
+                        <div><span>Chuva recente</span><i><b style="width: 74%"></b></i><strong>12 mm</strong></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -234,43 +236,51 @@
     <section id="funcionalidades" class="funcionalidades">
         <div class="plataforma">
             <span>• Plataforma</span>
-            <h1>Módulos operacionais do Pathora..</h1>
+            <h1>Um fluxo demonstrável de ponta a ponta.</h1>
             <p>Cada módulo mostra status, dado e ação para facilitar a leitura do risco.</p>
         </div>
 
         <div class="modulos-grid">
-            <div class="card-func modulo-card">
+            <div class="card-func modulo-card pitch-feature">
                 <div class="modulo-topo">
                     <h2>Cypher IA</h2>
-                    <span class="status-chip">ATIVA</span>
+                    <span class="status-chip">CONVERSA DEMONSTRATIVA</span>
+                </div>
+                <div class="pitch-chat" aria-label="Exemplo de conversa com resposta pronta">
+                    <p class="pitch-question">O que significa um índice de 6/6?</p>
+                    <div class="pitch-answer"><span>CYPHER · RESPOSTA DE EXEMPLO</span><p>Os três fatores ambientais pontuaram: temperatura, umidade e chuva. A atenção é alta nesta simulação.</p><strong>Ação sugerida → eliminar água parada e reforçar as vistorias.</strong></div>
                 </div>
                 <div class="modulo-corpo">
                     <div class="modulo-icone"><i data-lucide="radar"></i></div>
                     <div>
-                        <strong>Análise preditiva</strong>
-                        <p>Interpreta clima, cidade e histórico para orientar a decisão.</p>
+                        <strong>Explicação assistida</strong>
+                        <p>Explica o índice, seus fatores e as ações preventivas.</p>
                     </div>
                 </div>
                 <div class="modulo-info">
-                    <span>Tianguá-CE</span><span>Dengue</span><span>24h</span>
+                    <span>Tianguá-CE</span><span>Dengue</span><span>Dados abertos</span>
                 </div>
                 <a href="modulo-ia.html">Acessar →</a>
             </div>
 
-            <div class="card-func modulo-card medio">
+            <div class="card-func modulo-card medio pitch-feature">
                 <div class="modulo-topo">
                     <h2>Mapa de risco</h2>
-                    <span class="status-chip medio">MÉDIO</span>
+                    <span class="status-chip">TIANGUÁ · CE</span>
+                </div>
+                <div class="pitch-map">
+                    <iframe title="Mapa geográfico de Tianguá no OpenStreetMap" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-41.045%2C-3.79%2C-40.945%2C-3.67&amp;layer=mapnik&amp;marker=-3.732%2C-40.991"></iframe>
+                    <div class="pitch-map-caption"><strong>Tianguá / Ceará</strong><span>Marcador de localização · não representa focos</span></div>
                 </div>
                 <div class="modulo-corpo">
                     <div class="modulo-icone"><i data-lucide="map-pin"></i></div>
                     <div>
-                        <strong>4 regiões monitoradas</strong>
-                        <p>Mostra pontos de atenção por cidade e nível de risco.</p>
+                        <strong>1 território monitorado</strong>
+                        <p>Mostra o nível ambiental atual no recorte de Tianguá.</p>
                     </div>
                 </div>
                 <div class="modulo-info">
-                    <span>Sobral</span><span>Fortaleza</span><span>Juazeiro</span>
+                    <span>Tianguá</span><span>Open-Meteo</span><span>Mapa</span>
                 </div>
                 <a href="mapa-risco.html">Ver mapa →</a>
             </div>
@@ -278,91 +288,91 @@
             <div class="card-func modulo-card alerta">
                 <div class="modulo-topo">
                     <h2>Central de alertas</h2>
-                    <span class="status-chip alto">CRÍTICO</span>
+                    <span class="status-chip alto">DEMO</span>
                 </div>
                 <div class="modulo-corpo">
                     <div class="modulo-icone"><i data-lucide="siren"></i></div>
                     <div>
-                        <strong>Evento 042 emitido</strong>
-                        <p>Alerta gerado quando padrões críticos aparecem.</p>
+                        <strong>Alerta demonstrativo</strong>
+                        <p>Transforma o nível atual em uma orientação prática.</p>
                     </div>
                 </div>
                 <div class="modulo-info">
                     <span>Risco alto</span><span>Hoje</span><span>Dengue</span>
                 </div>
-                <a href="#">Configurar →</a>
+                <a href="modulo-ia.html">Simular →</a>
             </div>
 
             <div class="card-func modulo-card">
                 <div class="modulo-topo">
                     <h2>Relatórios</h2>
-                    <span class="status-chip">PDF</span>
+                    <span class="status-chip">ROADMAP</span>
                 </div>
                 <div class="modulo-corpo">
                     <div class="modulo-icone"><i data-lucide="file-text"></i></div>
                     <div>
-                        <strong>Resumo epidemiológico</strong>
-                        <p>Organiza análises para apresentação e acompanhamento.</p>
+                        <strong>Relatório de acompanhamento</strong>
+                        <p>Próxima etapa após a validação do fluxo principal.</p>
                     </div>
                 </div>
                 <div class="modulo-info">
-                    <span>Semanal</span><span>Exportável</span>
+                    <span>Planejado</span><span>Próxima etapa</span>
                 </div>
-                <a href="#">Gerar →</a>
+                <a href="#impacto">Ver plano →</a>
             </div>
 
             <div class="card-func modulo-card clima">
                 <div class="modulo-topo">
                     <h2>Dados climáticos</h2>
-                    <span class="status-chip clima">AO VIVO</span>
+                    <span class="status-chip clima">API</span>
                 </div>
                 <div class="modulo-corpo">
                     <div class="modulo-icone"><i data-lucide="cloud-rain"></i></div>
                     <div>
-                        <strong>Chuva e umidade</strong>
+                        <strong>Clima com fonte</strong>
                         <p>Dados ambientais usados na classificação do risco.</p>
                     </div>
                 </div>
                 <div class="modulo-info">
-                    <span>29°C</span><span>87%</span><span>12mm</span>
+                    <span>Temperatura</span><span>Umidade</span><span>Precipitação</span>
                 </div>
-                <a href="#">Explorar →</a>
+                <a href="modulo-ia.html">Explorar →</a>
             </div>
 
             <div class="card-func modulo-card">
                 <div class="modulo-topo">
                     <h2>Integrações</h2>
-                    <span class="status-chip">API</span>
+                    <span class="status-chip">1 ATIVA</span>
                 </div>
                 <div class="modulo-corpo">
                     <div class="modulo-icone"><i data-lucide="network"></i></div>
                     <div>
-                        <strong>Sistemas conectados</strong>
-                        <p>Estrutura para conectar bases municipais e fontes externas.</p>
+                        <strong>Integração climática</strong>
+                        <p>Open-Meteo fornece a leitura; bases de casos ficam no roadmap.</p>
                     </div>
                 </div>
                 <div class="modulo-info">
-                    <span>INPE</span><span>NASA</span><span>SINAN</span>
+                    <span>Open-Meteo</span><span>Casos: futuro</span>
                 </div>
-                <a href="#">Ver docs →</a>
+                <a href="modulo-ia.html">Ver dados →</a>
             </div>
         </div>
     </section>
 
-    <!-- Seção Impacto: apresenta métricas como simulação/metas do protótipo, evitando parecer resultado comprovado. -->
+    <!-- Seção Impacto: apresenta indicadores de acompanhamento da solução, evitando parecer resultado comprovado. -->
     <section id="impacto" class="impacto">
         <div class="impacto-title">
             <span>• Impacto</span>
-            <h1>Métricas do protótipo em validação.</h1>
-            <p>Melhor do que prometer resultado falso é mostrar o que o projeto pretende medir durante os testes.</p>
+            <h1>Indicadores para acompanhar a solução.</h1>
+            <p>A ARC apresenta indicadores claros para acompanhar a leitura e orientar ações preventivas.</p>
         </div>
 
         <div class="inf">
             <div class="cards-inf">
                 <span class="impacto-tag">Meta</span>
-                <h3>21 dias</h3>
-                <h2>Antecedência de alerta</h2>
-                <p>Objetivo usado em simulações para avisar antes do aumento de casos.</p>
+                <h3>100%</h3>
+                <h2>Fatores exibidos</h2>
+                <p>Cada resultado mostra a pontuação e os sinais ambientais considerados.</p>
             </div>
             <div class="cards-inf">
                 <span class="impacto-tag">Teste</span>
@@ -371,10 +381,10 @@
                 <p>Classificação simples para facilitar a decisão de quem usa o sistema.</p>
             </div>
             <div class="cards-inf">
-                <span class="impacto-tag">MVP</span>
-                <h3>4 cidades</h3>
-                <h2>Monitoramento inicial</h2>
-                <p>Base de demonstração com regiões do Ceará para validar a ideia.</p>
+                <span class="impacto-tag">Recorte</span>
+                <h3>1 cidade</h3>
+                <h2>Recorte inicial</h2>
+                <p>Tianguá concentra o primeiro ciclo de desenvolvimento e validação.</p>
             </div>
         </div>
     </section>
@@ -383,11 +393,12 @@
     <section id="final" class="final">
         <div class="start">
             <span>Comece agora</span>
-            <h2>Monitore sua região com o Pathora.</h2>
-            <p>Uma interface criada para antecipar riscos, explicar o cenário e apoiar ações de prevenção.</p>
+            <h2>Conheça a ARC.</h2>
+            <p>Uma plataforma criada para tornar sinais ambientais compreensíveis e acionáveis.</p>
 
             <div class="botoes-cmc">
-                <button class="btn-começar" onclick="window.location.href='cadastro.html'">Cadastrar-se gratuitamente</button>
+                <button class="btn-começar" onclick="window.location.href='modulo-ia.html'">Acessar plataforma</button>
+                <button class="btn-como btn-apresentacao" onclick="window.location.href='modulo-ia.html?apresentacao=1'">Modo apresentação</button>
                 <button class="btn-jtc" onclick="window.location.href='entrar.html'">Já tenho conta</button>
             </div>
         </div>
@@ -396,18 +407,18 @@
     <!-- Rodapé: identidade, copyright e links institucionais. -->
     <footer>
         <div class="footer-logo">
-            <img src="/imgs/logo.png" alt="logo Pathora">
-            <span>Pathora</span>
+            <img src="../imgs/arc-logo-horizontal-v2.png" alt="logo ARC">
+            <span>ARC</span>
         </div>
 
         <div class="copyright">
-            <p>© 2026 Pathora. Todos os direitos reservados.</p>
+            <p>© 2026 ARC. Todos os direitos reservados.</p>
         </div>
 
         <nav class="footer-links">
-            <a href="#">Privacidade</a>
-            <a href="#">Termos</a>
-            <a href="#">Contato</a>
+            <a href="#problema">Problema</a>
+            <a href="#solucao">Solução</a>
+            <a href="#impacto">Impacto</a>
         </nav>
     </footer>
 

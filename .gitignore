@@ -12,3 +12,14 @@ __pycache__/
 # Ambiente virtual, se criar depois
 venv/
 .venv/
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Sistema e temporários
+*.swp
+*.swo
+.DS_Store
+*.log

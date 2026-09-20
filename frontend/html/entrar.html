@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pathora - Entrar</title>
-    <link rel="stylesheet" href="/css/entrar.css">
+    <title>ARC - Entrar</title>
+    <link rel="icon" type="image/png" href="../imgs/arc-symbol-v2.png">
+    <link rel="stylesheet" href="../css/entrar.css">
 </head>
 <body>
     <!-- Página de login dividida em apresentação à esquerda e autenticação à direita. -->
@@ -12,13 +13,13 @@
         <!-- Lado esquerdo: explica os principais recursos para quem já tem conta. -->
         <section class="entrar-esquerda">
             <div class="logo">
-                <img src="/imgs/logo.png" alt="logo Pathora">
-                <span>Pathora</span>
+                <img src="../imgs/arc-logo-horizontal-v2.png" alt="logo ARC">
+                <span>ARC</span>
             </div>
 
             <div class="entrar-conteudo">
                 <span class="badge-entrar">Acesso seguro</span>
-                <h1>Entre na central <span>Pathora.</span></h1>
+                <h1>Entre na central <span>ARC.</span></h1>
                 <p>Acesse a Cypher, acompanhe alertas, veja o mapa de risco e monitore sua região com dados climáticos.</p>
 
                 <div class="cards-entrar">
@@ -26,7 +27,7 @@
                         <div class="icone-card"><i data-lucide="map-pin"></i></div>
                         <div>
                             <h2>Mapa de risco</h2>
-                            <p>Visualize o risco por região em tempo real.</p>
+                            <p>Veja a leitura ambiental atual de Tianguá com fonte identificada.</p>
                         </div>
                     </div>
 
@@ -34,15 +35,15 @@
                         <div class="icone-card"><i data-lucide="siren"></i></div>
                         <div>
                             <h2>Central de alertas</h2>
-                            <p>Eventos críticos e tendências de risco.</p>
+                            <p>Simule como uma leitura vira orientação preventiva.</p>
                         </div>
                     </div>
 
                     <div class="card-entrar">
                         <div class="icone-card"><i data-lucide="shield-check"></i></div>
                         <div>
-                            <h2>LGPD</h2>
-                            <p>Dados tratados com segurança e transparência.</p>
+                            <h2>Acesso aberto</h2>
+                            <p>Explore a análise ambiental sem criar uma conta.</p>
                         </div>
                     </div>
                 </div>
@@ -86,21 +87,21 @@
 
                     <button type="submit" class="btn-entrar-principal">Entrar</button>
 
-                    <button type="button" class="btn-criar-conta" onclick="window.location.href='/html/cadastro.html'">Ainda não tenho conta</button>
+                    <button type="button" class="btn-criar-conta" onclick="window.location.href='cadastro.html'">Ainda não tenho conta</button>
 
                     <div class="divisor"><span>ou</span></div>
 
-                    <button type="button" class="btn-google">Continuar com Google</button>
+                    <button type="button" class="btn-google" onclick="window.location.href='modulo-ia.html'">Acessar plataforma</button>
 
-                    <p class="termos-entrar">Ao continuar, você concorda com nossos <a href="#">termos</a>.</p>
+                    <p class="termos-entrar">O cadastro é opcional. A análise ambiental pode ser acessada sem uma conta.</p>
                 </form>
 
                 <div class="rodape-entrar">
-                    <p>© 2026 Pathora. Todos os direitos reservados.</p>
+                    <p>© 2026 ARC. Todos os direitos reservados.</p>
                     <div class="links-rodape">
-                        <a href="#">Privacidade</a>
-                        <a href="#">Termos</a>
-                        <a href="#">Contato</a>
+                        <a href="index.html#problema">Problema</a>
+                        <a href="index.html#solucao">Solução</a>
+                        <a href="index.html#impacto">Impacto</a>
                     </div>
                 </div>
             </div>
@@ -112,6 +113,6 @@
     <script>
         lucide.createIcons();
     </script>
-    <script type="module" src="/javascript/entrar.js"></script>
+    <script type="module" src="../javascript/entrar.js"></script>
 </body>
 </html>

@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pathora - Mapa de Risco</title>
+    <title>ARC - Mapa de Risco</title>
+    <link rel="icon" type="image/png" href="../imgs/arc-symbol-v2.png">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
     <link rel="stylesheet" href="../css/mapa-risco.css">
 </head>
 <body>
-    <!-- Header do mapa: navegação rápida para outras páginas do Pathora. -->
+    <!-- Header do mapa: navegação rápida para outras páginas do ARC. -->
     <header class="topo-mapa">
         <div class="logo">
-            <img src="../imgs/logo.png" alt="logo Pathora">
-            <span>Pathora</span>
+            <img src="../imgs/arc-logo-horizontal-v2.png" alt="logo ARC">
+            <span>ARC</span>
         </div>
 
         <div class="header-direita">
@@ -31,34 +32,34 @@
         <!-- Painel informativo: legenda, filtros e dados resumidos das regiões monitoradas. -->
         <section class="mapa-info">
             <span class="tag-mapa">• Mapa interativo</span>
-            <h1>Mapa de risco epidemiológico</h1>
-            <p>Visualize regiões com risco baixo, médio ou alto com base em temperatura, umidade e chuva recente.</p>
+            <h1>Mapa de atenção ambiental</h1>
+            <p>Visualize o recorte inicial de Tianguá com dados de temperatura, umidade e precipitação.</p>
 
             <div class="resumo-mapa">
                 <div>
                     <i data-lucide="map-pin"></i>
-                    <strong>4</strong>
-                    <span>regiões</span>
+                    <strong>1</strong>
+                    <span>território monitorado</span>
                 </div>
                 <div>
                     <i data-lucide="siren"></i>
-                    <strong>1</strong>
-                    <span>alerta alto</span>
+                    <strong>3</strong>
+                    <span>níveis explicáveis</span>
                 </div>
             </div>
 
             <div class="legenda">
-                <div><span class="bolinha baixo"></span>Baixo risco</div>
-                <div><span class="bolinha medio"></span>Médio risco</div>
-                <div><span class="bolinha alto"></span>Alto risco</div>
+                <div><span class="bolinha baixo"></span>Baixa atenção</div>
+                <div><span class="bolinha medio"></span>Média atenção</div>
+                <div><span class="bolinha alto"></span>Alta atenção</div>
             </div>
 
             <div class="painel-dados">
                 <div class="box-titulo">
                     <i data-lucide="activity"></i>
-                    <h2>Regiões monitoradas</h2>
+                    <h2>Recorte territorial</h2>
                 </div>
-                <p>Tianguá, Sobral, Fortaleza e Juazeiro do Norte.</p>
+                <p>Monitoramento ambiental concentrado em Tianguá - CE.</p>
             </div>
         </section>
 
@@ -67,24 +68,22 @@
             <div class="mapa-overlay topo">
                 <div>
                     <span>Camada ativa</span>
-                    <strong>Dengue · últimos 7 dias</strong>
+                    <strong>Dengue · leitura ambiental</strong>
                 </div>
                 <div>
                     <span>Última leitura</span>
-                    <strong>Hoje · 01:20</strong>
+                    <strong id="mapa-leitura">--</strong>
                 </div>
                 <div>
-                    <span>Tendência</span>
-                    <strong>Risco subindo</strong>
+                    <span>Nível atual</span>
+                    <strong id="mapa-nivel">--</strong>
                 </div>
             </div>
 
             <div id="mapa"></div>
 
             <div class="mapa-overlay baixo-overlay">
-                <button>Baixo</button>
-                <button class="ativo">Médio</button>
-                <button>Alto</button>
+                <span>Fonte: <strong id="mapa-fonte">carregando...</strong></span>
             </div>
         </section>
     </main>
@@ -96,6 +95,6 @@
     <script>
         lucide.createIcons();
     </script>
-    <script src="../javascript/mapa-risco.js"></script>
+    <script type="module" src="../javascript/mapa-risco.js"></script>
 </body>
 </html>

@@ -3,30 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pathora - Cadastro</title>
-    <link rel="stylesheet" href="/css/cadastro.css">
+    <title>ARC - Cadastro</title>
+    <link rel="icon" type="image/png" href="../imgs/arc-symbol-v2.png">
+    <link rel="stylesheet" href="../css/cadastro.css">
 </head>
 <body>
     <!-- Página de cadastro dividida em apresentação à esquerda e formulário à direita. -->
     <main class="cadastro">
-        <!-- Lado esquerdo: reforça o valor do Pathora antes do usuário criar conta. -->
+        <!-- Lado esquerdo: reforça o valor do ARC antes do usuário criar conta. -->
         <section class="cadastro-esquerda">
             <div class="logo">
-                <img src="/imgs/logo.png" alt="logo Pathora">
-                <span>Pathora</span>
+                <img src="../imgs/arc-logo-horizontal-v2.png" alt="logo ARC">
+                <span>ARC</span>
             </div>
 
             <div class="cadastro-conteudo">
                 <span class="badge-cadastro">Prevenção inteligente</span>
-                <h1>Crie sua conta no Pathora.</h1>
-                <p>Entre na central de monitoramento para acompanhar riscos, alertas e análises da Cypher na sua região.</p>
+                <h1>Crie sua conta no ARC.</h1>
+                <p>Entre na central de monitoramento para acompanhar o índice ambiental, simulações e explicações da Cypher.</p>
 
                 <div class="cards-cadastro">
                     <div class="card-cadastro alerta">
                         <div class="icone-card"><i data-lucide="bell-ring"></i></div>
                         <div>
-                            <h2>Alertas antecipados</h2>
-                            <p>Avisos sobre regiões com maior chance de surto.</p>
+                            <h2>Atenção ambiental</h2>
+                            <p>Leituras explicáveis sem prometer previsão de casos.</p>
                         </div>
                     </div>
                     <div class="card-cadastro clima">
@@ -39,8 +40,8 @@
                     <div class="card-cadastro">
                         <div class="icone-card"><i data-lucide="map-pin"></i></div>
                         <div>
-                            <h2>Mapa de risco</h2>
-                            <p>Regiões classificadas em baixo, médio ou alto.</p>
+                            <h2>Mapa ambiental</h2>
+                            <p>Tianguá classificada em atenção baixa, média ou alta.</p>
                         </div>
                     </div>
                 </div>
@@ -53,7 +54,7 @@
                 <div class="titulo-cadastro">
                     <span class="form-tag">novo acesso</span>
                     <h1>Criar conta</h1>
-                    <p>Preencha os dados para começar a usar o Pathora.</p>
+                    <p>Preencha os dados para começar a usar o ARC.</p>
                 </div>
 
                 <!-- Formulário: os ids dos inputs precisam bater com o que o cadastro.js procura. -->
@@ -95,7 +96,7 @@
 
                     <p class="login-link">
                         Já tem uma conta?
-                        <a href="/html/entrar.html">Entrar</a>
+                        <a href="entrar.html">Entrar</a>
                     </p>
                 </form>
             </div>
@@ -107,6 +108,6 @@
     <script>
         lucide.createIcons();
     </script>
-    <script type="module" src="/javascript/cadastro.js"></script>
+    <script type="module" src="../javascript/cadastro.js"></script>
 </body>
 </html>

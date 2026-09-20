@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel do índice ambiental do ARC para dengue em Tianguá.">
+    <title>ARC — Painel ambiental</title>
+    <link rel="icon" type="image/png" href="../imgs/arc-symbol-v2.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="../css/ai.css">
+</head>
+<body>
+    <header class="app-header">
+        <a class="brand" href="index.html" aria-label="Voltar à página inicial">
+            <img src="../imgs/arc-logo-horizontal-v2.png" alt="">
+            <span>ARC</span>
+        </a>
+
+        <div class="header-context">
+            <span class="live-dot" aria-hidden="true"></span>
+            <div>
+                <strong>Tianguá · Dengue</strong>
+                <span>Monitoramento ambiental</span>
+            </div>
+        </div>
+
+        <button class="btn-sair" type="button">Início</button>
+    </header>
+
+    <main class="demo-shell">
+        <section class="demo-intro" aria-labelledby="titulo-demo">
+            <div>
+                <span class="eyebrow">LEITURA AMBIENTAL</span>
+                <h1 id="titulo-demo">Do dado climático à ação preventiva.</h1>
+                <p>Uma leitura transparente das condições relacionadas ao Aedes aegypti em Tianguá.</p>
+            </div>
+
+            <div class="data-provenance" aria-live="polite">
+                <span id="fonte-dados">Carregando fonte...</span>
+                <strong id="leitura-atual">Leitura: --</strong>
+                <button type="button" id="atualizar-dados">Atualizar dados</button>
+            </div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Resumo da leitura ambiental">
+            <article class="risk-panel risco-geral">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">NÍVEL DE ATENÇÃO</span>
+                        <h2>Dengue · Tianguá</h2>
+                    </div>
+                    <span class="reading-type">Dado atual</span>
+                </div>
+
+                <div class="risk-reading">
+                    <p class="valor-risco" aria-live="polite">--</p>
+                    <div>
+                        <strong id="pontuacao-risco">--/6 pontos</strong>
+                        <p id="resumo-risco">Carregando leitura ambiental...</p>
+                    </div>
+                </div>
+
+                <div class="climate-metrics">
+                    <div>
+                        <i data-lucide="thermometer"></i>
+                        <span>Temperatura</span>
+                        <strong id="temperatura-atual">--</strong>
+                    </div>
+                    <div>
+                        <i data-lucide="droplets"></i>
+                        <span>Umidade</span>
+                        <strong id="umidade-atual">--</strong>
+                    </div>
+                    <div>
+                        <i data-lucide="cloud-rain"></i>
+                        <span>Chuva · 24h</span>
+                        <strong id="chuva-atual">--</strong>
+                    </div>
+                </div>
+
+                <p class="method-note">
+                    Índice de favorabilidade ambiental. Não é previsão de casos ou alerta oficial.
+                </p>
+            </article>
+
+            <article class="map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">RECORTE TERRITORIAL</span>
+                        <h2>Tianguá, Ceará</h2>
+                    </div>
+                    <a href="mapa-risco.html">Abrir mapa</a>
+                </div>
+                <div id="mapa-resumo" aria-label="Mapa com marcador em Tianguá"></div>
+                <div class="map-caption">
+                    <span class="map-pulse" aria-hidden="true"></span>
+                    <span id="mapa-status">Sincronizando com a leitura...</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="explanation-grid" aria-label="Explicação e recomendação">
+            <article class="explain-panel">
+                <div class="section-title">
+                    <i data-lucide="scan-search"></i>
+                    <div>
+                        <span>POR QUE ESSE RESULTADO?</span>
+                        <h2>Fatores observados</h2>
+                    </div>
+                </div>
+                <ul id="fatores-risco" aria-live="polite"></ul>
+            </article>
+
+            <article class="action-panel">
+                <div class="section-title">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                        <span>PRÓXIMA AÇÃO</span>
+                        <h2>Recomendação preventiva</h2>
+                    </div>
+                </div>
+                <ul id="acoes-recomendadas" aria-live="polite"></ul>
+                <button class="emitir-alerta" type="button">
+                    <i data-lucide="megaphone"></i>
+                    Simular comunicação
+                </button>
+            </article>
+        </section>
+
+        <section class="simulator-panel" aria-labelledby="titulo-simulador">
+            <div class="simulator-copy">
+                <span class="section-label">CENÁRIO SIMULADO</span>
+                <h2 id="titulo-simulador">Veja como o índice reage.</h2>
+            <div class="scenario-presets" aria-label="Cenários rápidos">
+                <button type="button" data-temperature="22" data-humidity="55" data-rainfall="0">Baixa atenção</button>
+                <button type="button" data-temperature="28" data-humidity="70" data-rainfall="1">Atenção média</button>
+                <button type="button" data-temperature="30" data-humidity="85" data-rainfall="5">Alta atenção</button>
+            </div>
+                <p>Altere os valores para demonstrar outro cenário. A simulação nunca é apresentada como dado real.</p>
+            </div>
+
+            <div class="simulator-form">
+                <label>
+                    <span>Temperatura (°C)</span>
+                    <input type="number" id="temperatura" min="-10" max="60" step="0.1" placeholder="Ex: 29">
+                </label>
+                <label>
+                    <span>Umidade (%)</span>
+                    <input type="number" id="umidade" min="0" max="100" step="1" placeholder="Ex: 75">
+                </label>
+                <label>
+                    <span>Chuva em 24h (mm)</span>
+                    <input type="number" id="precipitacao" min="0" max="1000" step="0.1" placeholder="Ex: 3">
+                </label>
+                <button class="btn-calcular-risco" type="button">
+                    <i data-lucide="play"></i>
+                    Simular cenário
+                </button>
+            </div>
+        </section>
+
+        <section class="cypher-panel" aria-labelledby="titulo-cypher">
+            <div class="cypher-intro">
+                <div class="cypher-icon"><i data-lucide="bot"></i></div>
+                <div>
+                    <span class="section-label">APOIO À COMPREENSÃO</span>
+                    <h2 id="titulo-cypher">Pergunte à Cypher</h2>
+                    <p>A IA explica o resultado, mas não calcula nem altera a pontuação.</p>
+                </div>
+                <label class="engine-picker">
+                    <span>Motor</span>
+                    <select id="modo-ia">
+                        <option value="auto">Automático (generativo)</option>
+                        <option value="gemini">Gemini</option>
+                        <option value="groq">Groq</option>
+                        <option value="ollama">Ollama</option>
+                        <option value="local">Contingência local</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="chat-msg" aria-live="polite">
+                <p class="msg-ia">Cypher: posso explicar os fatores e as ações desta leitura.</p>
+            </div>
+
+            <div class="chat-input">
+                <label class="sr-only" for="pergunta-cypher">Pergunta para a Cypher</label>
+                <input id="pergunta-cypher" type="text" maxlength="1500" placeholder="Ex: por que este nível ficou médio?">
+                <button class="btn-enviar" type="button">
+                    <i data-lucide="send"></i>
+                    Enviar
+                </button>
+            </div>
+        </section>
+
+        <section class="history-panel" id="historico">
+            <div class="section-title">
+                <i data-lucide="history"></i>
+                <div>
+                    <span>NO NAVEGADOR</span>
+                    <h2>Últimas simulações</h2>
+                </div>
+            </div>
+            <div class="lista-historico">
+                <p class="historico-vazio">Nenhuma simulação salva neste navegador.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <span>ARC · Dengue em Tianguá</span>
+        <span>Lucas Davi e Pedro Cauã · 2026</span>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>lucide.createIcons();</script>
+    <script type="module" src="../javascript/script_ia.js"></script>
+</body>
+</html>

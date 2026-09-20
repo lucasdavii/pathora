@@ -1,5 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@500;600;700;800&display=swap");
 /*
-    Pathora - Mapa de Risco
+    ARC - Mapa de Risco
     CSS da página do mapa interativo.
     O objetivo é fazer o Leaflet parecer integrado ao sistema, não jogado na tela.
 */
@@ -12,7 +13,7 @@
     --borda: rgba(121, 154, 196, 0.2);
     --texto: #f8fafc;
     --texto-fraco: #9aa8bd;
-    --verde: #14d6c2;
+    --verde: #00e6cf;
     --azul: #38bdf8;
     --amarelo: #f59e0b;
     --vermelho: #ef4444;
@@ -67,13 +68,14 @@ body::before {
 }
 
 .logo img {
-    height: 45px;
+    height: 58px;
     width: auto;
     display: block;
     filter: drop-shadow(0 0 10px rgba(20, 214, 194, 0.22));
 }
 
 .logo span {
+    display: none;
     font-size: 1.25rem;
     font-weight: 900;
     color: var(--texto);
@@ -115,7 +117,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--verde), #00a88f);
+    background: linear-gradient(135deg, var(--verde), #00b8aa);
     color: #06101e;
     text-decoration: none;
     padding: 11px 18px;
@@ -512,7 +514,7 @@ body::before {
         min-height: 560px;
     }
 }
-/* Melhorias do mapa Pathora */
+/* Melhorias do mapa ARC */
 
 .mapa-container {
     position: relative;
@@ -544,7 +546,7 @@ body::before {
 
 .leaflet-control-zoom a:hover {
     background: rgba(20, 214, 194, 0.14) !important;
-    color: #14d6c2 !important;
+    color: #00e6cf !important;
 }
 
 /* Marcadores customizados */
@@ -592,7 +594,7 @@ body::before {
     }
 }
 
-/* Popup do Pathora */
+/* Popup do ARC */
 .leaflet-popup-content-wrapper {
     background: transparent !important;
     box-shadow: none !important;
@@ -648,7 +650,7 @@ body::before {
 
 .popup-label {
     display: inline-flex;
-    color: #14d6c2;
+    color: #00e6cf;
     background: rgba(20, 214, 194, 0.08);
     border: 1px solid rgba(20, 214, 194, 0.22);
     padding: 5px 9px;
@@ -735,7 +737,7 @@ body::before {
 }
 
 .popup-footer strong {
-    color: #14d6c2;
+    color: #00e6cf;
     font-size: 12px;
 }
 
@@ -770,6 +772,309 @@ body::before {
 
 .baixo-overlay button.ativo {
     color: #06101e;
-    background: #14d6c2;
+    background: #00e6cf;
     border-radius: 12px;
 }
+/* ARC v2 — interface inspirada na clareza e ritmo visual do FlowRoom */
+:root {
+    --fundo: #f3faf8;
+    --painel: #ffffff;
+    --painel-2: #e3f3ef;
+    --borda: #cfe5e1;
+    --texto: #052e38;
+    --texto-fraco: #647b7c;
+    --verde: #009f94;
+    --azul: #3186a0;
+    --amarelo: #e9ad35;
+    --vermelho: #e96458;
+    --sombra: 0 22px 50px rgba(5, 46, 56, 0.11);
+}
+
+body {
+    font-family: "Inter", "DM Sans", Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+}
+
+body::before {
+    background-image:
+        radial-gradient(circle at 94% 8%, rgba(0, 159, 148, 0.13), transparent 22%),
+        radial-gradient(circle at 5% 86%, rgba(49, 134, 160, 0.08), transparent 24%);
+    opacity: 1;
+}
+
+.topo-mapa {
+    min-height: 76px;
+    padding: 0 max(24px, calc((100vw - 1400px) / 2));
+    background: rgba(243, 250, 248, 0.9);
+    border-bottom: 1px solid var(--borda);
+    backdrop-filter: blur(14px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 50px;
+    filter: none;
+}
+
+.nav-links {
+    gap: 1.4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.nav-links a {
+    padding: 8px 0;
+    color: var(--texto-fraco);
+    border-radius: 0;
+}
+
+.nav-links a:hover {
+    color: var(--verde);
+    background: transparent;
+}
+
+.btn-voltar {
+    padding: 11px 17px;
+    color: #fff;
+    background: var(--texto);
+    border-radius: 11px;
+    box-shadow: none;
+}
+
+.mapa-page {
+    width: min(1440px, calc(100% - 48px));
+    min-height: calc(100vh - 76px);
+    grid-template-columns: minmax(280px, 330px) minmax(0, 1fr);
+    gap: 24px;
+    padding: 36px 0 44px;
+}
+
+.mapa-info,
+.mapa-container,
+.painel-dados {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.mapa-info::before,
+.mapa-container::before,
+.painel-dados::before {
+    display: none;
+}
+
+.mapa-info {
+    padding: 10px 0;
+}
+
+.tag-mapa {
+    padding: 0;
+    color: var(--verde);
+    border: 0;
+    background: transparent;
+    font-size: 0.76rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.mapa-info h1 {
+    max-width: 9ch;
+    margin: 16px 0 18px;
+    font-size: clamp(2.7rem, 4vw, 4.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.065em;
+}
+
+.mapa-info p {
+    margin: 0;
+    color: var(--texto-fraco);
+    line-height: 1.6;
+}
+
+.resumo-mapa {
+    gap: 10px;
+    margin: 28px 0 18px;
+}
+
+.resumo-mapa div {
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(5, 46, 56, 0.06);
+}
+
+.resumo-mapa svg { color: var(--verde); }
+.resumo-mapa strong { color: var(--texto); }
+.resumo-mapa span { color: var(--texto-fraco); }
+
+.legenda {
+    gap: 0;
+    margin: 6px 0 0;
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.legenda div {
+    padding: 13px 3px;
+    color: var(--texto);
+    border: 0;
+    border-bottom: 1px solid var(--borda);
+    border-radius: 0;
+    background: transparent;
+}
+
+.legenda div:last-child { border-bottom: 0; }
+
+.painel-dados {
+    margin-top: 22px;
+    padding: 17px;
+    background: #dff4ee;
+    border: 1px solid #b9ded6;
+    border-radius: 16px;
+}
+
+.mapa-container {
+    min-height: 680px;
+    border: 1px solid var(--borda);
+    border-radius: 26px;
+    background: #dcece8;
+    box-shadow: var(--sombra);
+}
+
+#mapa {
+    height: calc(100vh - 148px);
+    min-height: 680px;
+    background: #dcece8;
+    filter: saturate(0.82) contrast(0.94);
+}
+
+.mapa-overlay {
+    gap: 22px;
+    color: var(--texto);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(5, 46, 56, 0.12);
+    backdrop-filter: blur(14px);
+}
+
+.mapa-overlay.topo {
+    top: 16px;
+    left: 16px;
+    right: auto;
+    max-width: calc(100% - 32px);
+    padding: 12px 15px;
+}
+
+.mapa-overlay.topo div + div {
+    padding-left: 20px;
+    border-left: 1px solid var(--borda);
+}
+
+.mapa-overlay span { color: var(--texto-fraco); }
+.mapa-overlay strong { color: var(--texto); }
+
+.baixo-overlay {
+    left: 16px;
+    bottom: 16px;
+    transform: none;
+    padding: 10px 13px;
+}
+
+.leaflet-container {
+    background: #dcece8;
+    font-family: "Inter", "DM Sans", Arial, sans-serif;
+}
+
+.leaflet-control-zoom {
+    border: 1px solid var(--borda) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 24px rgba(5, 46, 56, 0.14);
+}
+
+.leaflet-control-zoom a {
+    background: #fff !important;
+    color: var(--texto) !important;
+    border-color: var(--borda) !important;
+}
+
+.leaflet-control-zoom a:hover {
+    color: var(--verde) !important;
+    background: #e3f3ef !important;
+}
+
+.popup-risco,
+.popup-alto,
+.popup-medio,
+.popup-baixo {
+    color: var(--texto);
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    box-shadow: 0 22px 48px rgba(5, 46, 56, 0.18);
+}
+
+.popup-header h3,
+.popup-grid strong,
+.popup-bloco p,
+.popup-footer strong { color: var(--texto); }
+
+.popup-doenca,
+.popup-grid span,
+.popup-bloco span,
+.popup-footer span { color: var(--texto-fraco); }
+
+.popup-grid div,
+.popup-bloco {
+    background: #f5faf8;
+    border-color: var(--borda);
+}
+
+.leaflet-popup-tip {
+    background: #fff !important;
+    border-color: var(--borda);
+}
+
+@media (max-width: 1000px) {
+    .mapa-page {
+        width: min(100% - 28px, 900px);
+        grid-template-columns: 1fr;
+    }
+    .mapa-info h1 { max-width: 12ch; }
+}
+
+@media (max-width: 680px) {
+    .topo-mapa { justify-content: space-between; }
+    .header-direita .nav-links { display: none; }
+    .mapa-page { padding-top: 24px; }
+    .mapa-container, #mapa { min-height: 580px; }
+    .baixo-overlay { right: 16px; }
+}
+
+
+@media (max-width: 430px) {
+  .topo-mapa { min-height: 66px; padding: 8px 12px; }
+  .logo img { width: 102px; height: auto; }
+  .header-direita { margin-left: auto; }
+  .btn-voltar { padding: 9px 12px; font-size: .8rem; }
+  .mapa-page { width: calc(100% - 16px); gap: 18px; padding: 20px 0 28px; }
+  .mapa-info { padding: 0 4px; }
+  .mapa-info h1 { max-width: 11ch; font-size: clamp(2.65rem, 14vw, 3.7rem); }
+  .resumo-mapa { grid-template-columns: 1fr 1fr; }
+  .resumo-mapa div { padding: 13px; }
+  .mapa-container { border-radius: 18px; }
+  .mapa-container, #mapa { min-height: 520px; height: 72vh; }
+  .baixo-overlay { left: 10px; right: 10px; bottom: 10px; max-width: calc(100% - 20px); }
+  .leaflet-popup-content { width: min(300px, calc(100vw - 48px)) !important; }
+  .popup-risco { padding: 14px; }
+  .popup-grid { grid-template-columns: 1fr; }
+}
+
+h1, h2, h3 { font-family: "IBM Plex Sans", Arial, sans-serif; font-weight: 700; }
+body, button, input, select, textarea { font-family: "DM Sans", Arial, sans-serif; }

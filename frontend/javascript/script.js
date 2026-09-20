@@ -4,12 +4,12 @@ const links = document.querySelectorAll(".nav-links a") //o querySelectorAll vai
                                                         //que nem no css eu uso o ponto no começo da classe pra chamar ela, ja o "a" ela pega todos os "a"(link) q tem dentro daquela especifica classe.
 
 links.forEach(link => {   //links é a variavel que eu criei com o const, nela vai estar a classe e os links que eu chamei. o foreach funciona pra chamar os 4 links que existem na classe, e o link é cada "a" que tem na classe
-    link.addEventListener("click", function(e) { //o addeventlistener serve basicamente para servir como um gatilho, é tipo dizer "eu estou esperando certo evento para funcionar", e esse evento é o "click" 
+    link.addEventListener("click", function(e) { //o addeventlistener serve basicamente para servir como um gatilho, é tipo dizer "eu estou esperando certo evento para funcionar", e esse evento é o "click"
                                                 //o function é o que faz o evento que é o "click" acontecer, no caso sem ele o addeventlistener so ia reconhecer o click mas nao ia fazer nada
                                                 //então depois de todo evento eu tenho que colocar o function()
                                                 //o "e" é uma abreviação de event(evento em ingles) — quando o usuario clica, o navegador cria um objeto com todas as informacoes daquele clique
                                              //passando o "e" pro function, a gente consegue usar essas informacoes dentro dele, como cancelar o comportamento padrao do link
-        
+
         e.preventDefault() //o navegador por padrao ja faz o scroll quando clica num link, so que ele pula direto sem animacao
                            //o preventDefault cancela esse comportamento padrao do navegador, pra que o nosso codigo possa controlar o scroll do jeito que a gente quer
 

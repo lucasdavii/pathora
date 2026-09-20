@@ -1,7 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@500;600;700;800&display=swap");
 /*
-    Pathora - Cadastro
-    CSS da tela de criação de conta.
-    A página usa o mesmo padrão visual da landing para manter identidade entre as telas.
+    ARC - Entrar
+    CSS da tela de login.
+    Mantém o visual de plataforma segura e os módulos com dados/contexto.
 */
 
 /* Variáveis globais: paleta, sombras e cores de risco usadas na página. */
@@ -12,7 +13,7 @@
     --borda: rgba(121, 154, 196, 0.2);
     --texto: #f8fafc;
     --texto-fraco: #9aa8bd;
-    --verde: #14d6c2;
+    --verde: #00e6cf;
     --azul: #38bdf8;
     --amarelo: #f59e0b;
     --vermelho: #ef4444;
@@ -106,13 +107,14 @@ body::before {
 }
 
 .logo img {
-    height: 45px;
+    height: 58px;
     width: auto;
     display: block;
     filter: drop-shadow(0 0 10px rgba(20, 214, 194, 0.22));
 }
 
 .logo span {
+    display: none;
     color: var(--texto);
     font-size: 1.3rem;
     font-weight: 900;
@@ -308,7 +310,7 @@ body::before {
 
 .btn-cadastrar, .btn-entrar-principal {
     width: 100%;
-    background: linear-gradient(135deg, var(--verde), #00a88f);
+    background: linear-gradient(135deg, var(--verde), #00b8aa);
     border: none;
     color: #06101e;
     padding: 14px;
@@ -416,3 +418,19 @@ body::before {
     .caixa-cadastro, .caixa-entrar { padding: 1.25rem; }
     .opcoes-entrar { flex-direction: column; align-items: flex-start; }
 }
+
+@media (max-width: 430px) {
+  .entrar { padding: 0; gap: 0; }
+  .entrar-esquerda { min-height: auto; padding: 18px 16px 26px; border: 0; border-radius: 0; box-shadow: none; }
+  .entrar-esquerda .logo img { width: 106px; height: auto; }
+  .entrar-conteudo { margin-top: 1.5rem; padding-top: 0; }
+  .entrar-conteudo h1 { font-size: clamp(2.5rem, 13vw, 3.3rem); }
+  .cards-entrar { display: none; }
+  .entrar-direita { border: 0; border-radius: 0; box-shadow: none; }
+  .caixa-entrar { width: 100%; padding: 24px 16px 32px; }
+  .area-input, .area-input input { min-width: 0; width: 100%; }
+  .links-rodape { gap: .7rem; }
+}
+
+h1, h2, h3 { font-family: "IBM Plex Sans", Arial, sans-serif; font-weight: 700; }
+body, button, input, select, textarea { font-family: "DM Sans", Arial, sans-serif; }

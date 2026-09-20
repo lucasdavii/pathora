@@ -1,153 +1,62 @@
-# Pathora
+# ARC — Análise de Risco Climático
 
-Pathora é uma plataforma web de vigilância epidemiológica em desenvolvimento, criada para apoiar o monitoramento de riscos, a análise de dados climáticos e a prevenção de surtos.
+![Logo ARC](frontend/imgs/arc-logo-horizontal-v2.png)
 
-O sistema reúne interface web, mapa de risco, histórico de análises, autenticação de usuários, banco de dados e integração com inteligência artificial por meio da Cypher IA.
+O ARC ajuda equipes municipais a transformar dados climáticos em prioridades de prevenção da dengue. No recorte atual, acompanha Tianguá (CE), calcula um índice ambiental explicável e mostra os fatores e ações associados a cada nível de atenção.
 
-## Status do projeto
+> O índice indica condições ambientais favoráveis à proliferação do mosquito. Ele não prevê casos, não diagnostica dengue e não substitui a vigilância epidemiológica.
 
-Em desenvolvimento.
+## O produto
 
-O Pathora funciona atualmente como um protótipo funcional, com foco em demonstração, validação da ideia e testes de integração entre front-end, Firebase, backend em Python e modelos de IA.
+A proposta é oferecer às secretarias municipais de saúde uma leitura simples para apoiar a rotina de prevenção: **dados climáticos → índice de atenção → explicação → ação recomendada**. Gestores e agentes de endemias são os usuários previstos. O próximo passo comercial é testar o fluxo com uma equipe municipal e medir se ele ajuda a priorizar vistorias e comunicação preventiva.
 
-## Objetivo
+Este repositório contém a versão demonstrável desse fluxo. Uma assinatura por município, com implantação e suporte, é uma hipótese de modelo de negócio; ainda não há preço definido, contrato ou resultado de campo validado.
 
-O objetivo do Pathora é facilitar a leitura de riscos epidemiológicos por região, ajudando usuários e agentes de saúde a entenderem sinais de alerta com base em fatores como temperatura, umidade, chuva recente e histórico de análises.
+## O que funciona hoje
 
-A plataforma não substitui órgãos de saúde, atendimento médico ou decisões oficiais. O Pathora atua como uma ferramenta de apoio à prevenção, monitoramento e comunicação de risco.
+- Painel com temperatura, umidade e chuva obtidas da Open-Meteo, com fonte e horário.
+- Índice determinístico de 0 a 6 pontos, com níveis baixo, médio e alto, fatores e ações preventivas.
+- Simulação de cenários sem alterar a leitura climática principal.
+- Mapa de Tianguá e histórico de simulações salvo no navegador.
+- Cypher para explicar leituras. Gemini, Groq e Ollama são opcionais; perguntas de demonstração têm respostas locais estáveis.
+- Dados de contingência identificados quando a consulta climática falha.
 
-## Funcionalidades
+O recorte atual é **uma cidade e uma doença**. Relatórios operacionais, expansão territorial e integração com a rotina de uma secretaria dependem de validação posterior.
 
-- Landing page institucional
-- Cadastro e login de usuários
-- Autenticação com Firebase
-- Perfil de usuário
-- Central de análise com a Cypher IA
-- Chat com histórico salvo no Firestore
-- Cálculo de risco epidemiológico
-- Histórico de análises por usuário
-- Mapa de risco epidemiológico
-- Marcadores de risco baixo, médio e alto
-- Popups informativos no mapa
-- Backend em Python com Flask
-- Integração com modelos de IA locais e online
+## Demonstração local
 
-## Cypher IA
+Requer Python 3.10 ou superior.
 
-A Cypher IA é uma inteligência artificial desenvolvida por Lucas Davi e integrada ao Pathora para auxiliar na análise, explicação e monitoramento de riscos epidemiológicos.
-
-Dentro da plataforma, a Cypher atua como uma assistente de vigilância epidemiológica, ajudando o usuário a interpretar dados como temperatura, umidade, chuva recente, histórico de análises e níveis de risco.
-
-A integração foi preparada para funcionar com diferentes modelos de IA:
-
-- Ollama
-- Groq
-- Gemini
-
-A Cypher utiliza arquivos de identidade e base de conhecimento para manter suas respostas alinhadas ao objetivo do Pathora.
-
-## Tecnologias utilizadas
-
-### Front-end
-
-- HTML5
-- CSS3
-- JavaScript
-- Leaflet
-- Lucide Icons
-
-### Backend
-
-- Python
-- Flask
-- Flask-CORS
-- Requests
-- Python Dotenv
-
-### Banco de dados e autenticação
-
-- Firebase Authentication
-- Cloud Firestore
-
-### Inteligência artificial
-
-- Ollama
-- Groq
-- Gemini
-
-## Estrutura geral do projeto
-
-```txt
-pathora/
-├── html/
-├── css/
-├── javascript/
-├── backend/
-└── imgs/
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp backend/.env.example backend/.env
+python3 -m backend.app
 ```
 
-## Firebase
+Abra [http://127.0.0.1:5000](http://127.0.0.1:5000). A página é servida pelo mesmo Flask que fornece a API; abrir somente o HTML no Live Server pode deixar recursos do painel sem backend.
 
-O Pathora usa Firebase para autenticação e armazenamento de dados.
+As chaves `GEMINI_API_KEY` e `GROQ_API_KEY` podem ser configuradas em `backend/.env`. O Ollama exige o serviço local em execução. Sem provedores de IA disponíveis, o cálculo do índice e a simulação continuam funcionando. **Nunca publique `backend/.env`**.
 
-Atualmente, o Firestore salva os dados na seguinte estrutura:
+Para testar:
 
-```txt
-usuarios
-  uid
-    analises
-    conversas
-      principal
-        mensagens
+```bash
+pytest -q
 ```
 
-As análises de risco e o histórico da Cypher ficam vinculados ao usuário logado.
+## Estrutura
 
-## Limitações atuais
+```text
+backend/              Flask, API, regra de risco, clima e Cypher
+frontend/html/        páginas da landing e da aplicação
+frontend/css/         identidade visual e responsividade
+frontend/javascript/  interações, mapa e cliente HTTP
+frontend/imgs/        logos e demais imagens
+docs/                 arquitetura, contrato da API e contexto do edital
+tests/                testes do índice e da API
+```
 
-- O sistema ainda funciona como protótipo.
-- Parte dos dados do mapa é simulada.
-- O cálculo de risco usa regras iniciais baseadas em temperatura, umidade e chuva.
-- A Cypher não substitui orientação médica ou decisão oficial de órgãos de saúde.
-- A integração com bases públicas de saúde ainda pode ser expandida.
+## Equipe
 
-## Próximos passos
-
-- Integrar dados climáticos reais
-- Melhorar o mapa de risco
-- Criar sistema de alertas
-- Expandir doenças monitoradas
-- Adicionar filtros por região e período
-- Melhorar a análise com histórico epidemiológico
-- Implementar painel para agentes de saúde
-
-## Autores e contribuições
-
-### Lucas Davi
-
-- Desenvolvimento da Cypher IA
-- Integração da Cypher IA ao Pathora
-- Backend em Python com Flask
-- Integração com modelos de IA
-- JavaScript principal da aplicação
-- Desenvolvimento e ajustes do mapa de risco
-- Identidade visual do projeto
-- Estrutura geral do sistema
-- Desenvolvimento das páginas principais
-
-GitHub: [Lucas Davi](https://github.com/lucasdavii)
-
-### Pedro Cauã
-
-- Apoio no desenvolvimento do projeto
-- Participação na construção da proposta do Pathora
-- Auxílio na organização da interface
-- Testes do sistema
-- Revisão da experiência visual
-- Documentação e apresentação do projeto
-
-GitHub: [Pedro Cauã](https://github.com/pedrocaua898)
-
-## Uso do projeto
-
-Este projeto foi desenvolvido para fins educacionais e de demonstração, como protótipo da plataforma Pathora.
+Lucas Davi e Pedro Cauã.
