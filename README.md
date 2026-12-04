@@ -4,7 +4,7 @@
 
 **Dados climáticos para orientar a prevenção da dengue em Tianguá, Ceará.**
 
-**🥉 Medalha de bronze na OBT 2026**
+**🥉 Bronze na OBT 2026 como Pathora. Após a premiação, o projeto passou a se chamar ARC.**
 
 O ARC é um projeto estudantil que ajuda a responder a uma pergunta da vigilância municipal: **quando vale reforçar as ações de prevenção da dengue?** O protótipo reúne temperatura, umidade e chuva em um painel que mostra o nível de atenção ambiental, explica quais fatores pesaram na leitura e sugere ações como reforçar vistorias e orientar a comunidade.
 
