@@ -1,61 +1,63 @@
 # ARC — Análise de Risco Climático
 
-![Logo ARC](frontend/imgs/arc-logo-horizontal-v2.png)
+![Logo do ARC](frontend/imgs/arc-logo-horizontal-v2.png)
 
-O ARC ajuda equipes municipais a transformar dados climáticos em prioridades de prevenção da dengue. No recorte atual, acompanha Tianguá (CE), calcula um índice ambiental explicável e mostra os fatores e ações associados a cada nível de atenção.
+**Dados climáticos para orientar a prevenção da dengue em Tianguá, Ceará.**
 
-> O índice indica condições ambientais favoráveis à proliferação do mosquito. Ele não prevê casos, não diagnostica dengue e não substitui a vigilância epidemiológica.
+**🥉 Medalha de bronze na OBT 2026**
 
-## O produto
+O ARC é um projeto estudantil que ajuda a responder a uma pergunta da vigilância municipal: **quando vale reforçar as ações de prevenção da dengue?** O protótipo reúne temperatura, umidade e chuva em um painel que mostra o nível de atenção ambiental, explica quais fatores pesaram na leitura e sugere ações como reforçar vistorias e orientar a comunidade.
 
-A proposta é oferecer às secretarias municipais de saúde uma leitura simples para apoiar a rotina de prevenção: **dados climáticos → índice de atenção → explicação → ação recomendada**. Gestores e agentes de endemias são os usuários previstos. O próximo passo comercial é testar o fluxo com uma equipe municipal e medir se ele ajuda a priorizar vistorias e comunicação preventiva.
+## O problema
 
-Este repositório contém a versão demonstrável desse fluxo. Uma assinatura por município, com implantação e suporte, é uma hipótese de modelo de negócio; ainda não há preço definido, contrato ou resultado de campo validado.
+Dados climáticos ajudam a entender as condições do município, mas a equipe precisa traduzir esses números em decisões de rotina. O ARC foi pensado para agentes de endemias e gestores municipais que precisam interpretar a leitura rapidamente e definir quais ações preventivas merecem atenção.
 
-## O que funciona hoje
+## Da leitura à ação
 
-- Painel com temperatura, umidade e chuva obtidas da Open-Meteo, com fonte e horário.
-- Índice determinístico de 0 a 6 pontos, com níveis baixo, médio e alto, fatores e ações preventivas.
-- Simulação de cenários sem alterar a leitura climática principal.
-- Mapa de Tianguá e histórico de simulações salvo no navegador.
-- Cypher para explicar leituras. Gemini, Groq e Ollama são opcionais; perguntas de demonstração têm respostas locais estáveis.
-- Dados de contingência identificados quando a consulta climática falha.
+1. **Consultar o clima.** O painel apresenta temperatura, umidade e chuva acumulada nas últimas 24 horas para Tianguá, com dados da Open-Meteo, fonte e horário da leitura. Em caso de falha na consulta, a interface identifica os dados de contingência.
+2. **Entender o nível de atenção.** O índice soma de 0 a 2 pontos por variável. O painel apresenta a pontuação total, os fatores que contribuíram e as ações associadas. A regra está disponível no [código do índice](backend/services/risk.py).
+3. **Planejar a prevenção.** A equipe pode usar a leitura para discutir quando reforçar vistorias em recipientes e áreas com água acumulada ou intensificar a comunicação preventiva.
+4. **Explorar cenários.** O simulador permite alterar os valores e comparar resultados sem modificar a leitura principal. O histórico de simulações fica no navegador. O mapa situa Tianguá, e a assistente Cypher ajuda a interpretar os resultados.
 
-O recorte atual é **uma cidade e uma doença**. Relatórios operacionais, expansão territorial e integração com a rotina de uma secretaria dependem de validação posterior.
+| Pontuação | Nível de atenção ambiental |
+| --- | --- |
+| 0 a 2 | Baixo |
+| 3 a 4 | Médio |
+| 5 a 6 | Alto |
 
-## Demonstração local
+Em uma **simulação**, 29 °C, 75% de umidade e 3 mm de chuva nas últimas 24 horas somam **6 de 6 pontos**. O painel recomenda priorizar a vistoria de locais com água acumulada, reforçar a comunicação preventiva e acompanhar as próximas leituras.
 
-Requer Python 3.10 ou superior.
+> O índice cobre o recorte municipal de Tianguá e indica condições ambientais associadas à proliferação do mosquito. Seu uso é complementar à vigilância epidemiológica. O painel não prevê casos, identifica focos ou emite alertas oficiais.
+
+## Sustentabilidade e impacto esperado
+
+- **Uso responsável de recursos públicos.** O ARC foi pensado para ajudar equipes a concentrar tempo e deslocamentos em ações preventivas nos períodos de maior atenção ambiental, mantendo a rotina de prevenção ao longo do ano.
+- **Adaptação local às condições climáticas.** A leitura de chuva, umidade e temperatura ajuda a incorporar as condições ambientais do município ao planejamento de vistorias e da comunicação com a comunidade.
+- **Aproveitamento de dados disponíveis.** O protótipo utiliza dados meteorológicos da Open-Meteo para gerar o índice, sem exigir a instalação de sensores próprios. A regra de cálculo é consultável e pode ser discutida com a equipe de vigilância.
+
+O protótipo já demonstra o fluxo completo, do dado climático à ação sugerida. A próxima etapa proposta é um piloto com profissionais de vigilância em Tianguá. O piloto pode medir **o tempo para identificar uma ação**, **a proporção de usuários que interpreta corretamente o nível de atenção** e **a concordância da equipe com as recomendações**. Ganhos operacionais e efeitos na saúde pública ainda precisam de validação em campo.
+
+## Experimente o protótipo
+
+Com Python 3.10 ou superior, execute na raiz do repositório:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 cp backend/.env.example backend/.env
-python3 -m backend.app
+python -m backend.app
 ```
 
-Abra [http://127.0.0.1:5000](http://127.0.0.1:5000). A página é servida pelo mesmo Flask que fornece a API; abrir somente o HTML no Live Server pode deixar recursos do painel sem backend.
+Abra o [modo apresentação](http://127.0.0.1:5000/modulo-ia.html?apresentacao=1) para conferir a fonte da leitura, examinar os fatores do índice e testar um cenário no simulador. A [página inicial](http://127.0.0.1:5000/) apresenta a proposta, e o [mapa](http://127.0.0.1:5000/mapa-risco.html) mostra o recorte de Tianguá.
 
-As chaves `GEMINI_API_KEY` e `GROQ_API_KEY` podem ser configuradas em `backend/.env`. O Ollama exige o serviço local em execução. Sem provedores de IA disponíveis, o cálculo do índice e a simulação continuam funcionando. **Nunca publique `backend/.env`**.
+O Flask serve a interface e a API. O painel e o simulador funcionam sem chaves de IA. A Cypher oferece respostas locais e pode usar Gemini ou Groq com as chaves configuradas em `backend/.env`, ou Ollama com o serviço local em execução. Mantenha `backend/.env` fora do Git.
 
-Para testar:
+## Documentação técnica
 
-```bash
-pytest -q
-```
-
-## Estrutura
-
-```text
-backend/              Flask, API, regra de risco, clima e Cypher
-frontend/html/        páginas da landing e da aplicação
-frontend/css/         identidade visual e responsividade
-frontend/javascript/  interações, mapa e cliente HTTP
-frontend/imgs/        logos e demais imagens
-docs/                 arquitetura, contrato da API e contexto do edital
-tests/                testes do índice e da API
-```
+- [Arquitetura](docs/architecture.md)
+- [Contrato da API](docs/api.md)
+- [Testes do índice e da API](tests) · execute `python -m pytest -q`
 
 ## Equipe
 
