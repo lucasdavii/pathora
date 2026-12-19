@@ -1,4 +1,16 @@
+<div align="center">
+
 # ARC — Análise de Risco Climático
+
+**Climate data • Environmental risk • Dengue prevention**
+
+![OBT 2026: Bronze](https://img.shields.io/badge/OBT%202026-Bronze-B87945?style=flat-square&labelColor=161B22) ![Backend: Flask](https://img.shields.io/badge/Backend-Flask-8B5CF6?style=flat-square&labelColor=161B22) ![Dados: Open-Meteo](https://img.shields.io/badge/Dados-Open--Meteo-22A6B3?style=flat-square&labelColor=161B22) ![Status: Protótipo](https://img.shields.io/badge/Status-Prot%C3%B3tipo-8B5CF6?style=flat-square&labelColor=161B22)
+
+[Arquitetura](docs/architecture.md) · [API](docs/api.md) · [Testes](tests)
+
+</div>
+
+---
 
 ![Logo do ARC](frontend/imgs/arc-logo-horizontal-v2.png)
 
