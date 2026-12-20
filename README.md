@@ -2,9 +2,9 @@
 
 # ARC — Análise de Risco Climático
 
-**Climate data • Environmental risk • Dengue prevention**
+**Dados climáticos e prevenção da dengue**
 
-![OBT 2026: Bronze](https://img.shields.io/badge/OBT%202026-Bronze-B87945?style=flat-square&labelColor=161B22) ![Backend: Flask](https://img.shields.io/badge/Backend-Flask-8B5CF6?style=flat-square&labelColor=161B22) ![Dados: Open-Meteo](https://img.shields.io/badge/Dados-Open--Meteo-22A6B3?style=flat-square&labelColor=161B22) ![Status: Protótipo](https://img.shields.io/badge/Status-Prot%C3%B3tipo-8B5CF6?style=flat-square&labelColor=161B22)
+![OBT 2026: Bronze](https://img.shields.io/badge/OBT%202026-Bronze-B87945?style=flat-square&labelColor=161B22) ![Backend: Flask](https://img.shields.io/badge/Backend-Flask-1B4675?style=flat-square&labelColor=161B22) ![Dados: Open-Meteo](https://img.shields.io/badge/Dados-Open--Meteo-22A6B3?style=flat-square&labelColor=161B22) ![Status: Protótipo](https://img.shields.io/badge/Status-Prot%C3%B3tipo-1B4675?style=flat-square&labelColor=161B22)
 
 [Arquitetura](docs/architecture.md) · [API](docs/api.md) · [Testes](tests)
 
@@ -69,7 +69,20 @@ O Flask serve a interface e a API. O painel e o simulador funcionam sem chaves d
 
 - [Arquitetura](docs/architecture.md)
 - [Contrato da API](docs/api.md)
-- [Testes do índice e da API](tests) · execute `python -m pytest -q`
+- [Testes do índice e da API](tests)
+
+## Testes e qualidade
+
+```bash
+python -m pytest -q
+```
+
+A suíte versionada inclui:
+
+- [`test_risk.py`](tests/test_risk.py): níveis do índice, unidades e entradas inválidas (umidade), limites de interpretação.
+- [`test_smoke.py`](tests/test_smoke.py): entrega do frontend, endpoint de saúde, cálculo manual e validação da API.
+
+Esses testes verificam o comportamento do software; não substituem a validação epidemiológica ou em campo.
 
 ## Equipe
 
