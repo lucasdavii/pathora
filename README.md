@@ -79,7 +79,7 @@ python -m pytest -q
 
 A suíte versionada inclui:
 
-- [`test_risk.py`](tests/test_risk.py): níveis do índice, unidades e entradas inválidas (umidade), limites de interpretação.
+- [`test_risk.py`](tests/test_risk.py): níveis do índice, entradas inválidas (umidade) e limites de interpretação.
 - [`test_smoke.py`](tests/test_smoke.py): entrega do frontend, endpoint de saúde, cálculo manual e validação da API.
 
 Esses testes verificam o comportamento do software; não substituem a validação epidemiológica ou em campo.
